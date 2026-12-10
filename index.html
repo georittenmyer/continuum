@@ -5,18 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>Continuum</title>
+  <link rel="stylesheet" href="https://use.typekit.net/uza2zlt.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="site-header">
     <h1>Continuum</h1>
     <div class="controls">
-      <div class="bg-picker" role="group" aria-label="Background colour">
-        <button type="button" data-bg-choice="white" aria-pressed="false">White</button>
-        <button type="button" data-bg-choice="silver" aria-pressed="false">Silver</button>
-        <button type="button" data-bg-choice="black" aria-pressed="false">Black</button>
+      <div class="swatches" role="group" aria-label="Background colour">
+        <button type="button" class="swatch swatch-black" data-bg-choice="black" aria-label="Black background" aria-pressed="false"></button>
+        <button type="button" class="swatch swatch-silver" data-bg-choice="silver" aria-label="Silver background" aria-pressed="false"></button>
+        <button type="button" class="swatch swatch-white" data-bg-choice="white" aria-label="White background" aria-pressed="false"></button>
       </div>
-      <button type="button" class="shuffle-btn" data-shuffle>Shuffle</button>
+      <button type="button" class="icon-btn" data-shuffle aria-label="Shuffle image order" title="Shuffle">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h3c4.5 0 5.5 10 10 10h3" />
+          <path d="M4 17h3c4.5 0 5.5-10 10-10h3" />
+          <path d="M17 4l3 3-3 3" />
+          <path d="M17 14l3 3-3 3" />
+        </svg>
+      </button>
       <button type="button" class="shuffle-btn" data-fullscreen-toggle>Full screen</button>
     </div>
   </header>

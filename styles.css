@@ -40,12 +40,17 @@ html, body {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-/* Faint light-table glow */
-body {
+/* Faint light-table glow. It sits on the page background (html), not on body,
+   so it covers the whole page with no hard edge. */
+html {
   background:
     radial-gradient(ellipse at 50% 0%, var(--glow) 0%, rgba(255, 255, 255, 0) 60%),
     var(--paper);
   background-attachment: fixed;
+}
+
+body {
+  background: transparent;
 }
 
 .site-header {
@@ -59,19 +64,66 @@ body {
 
 .site-header h1 {
   margin: 0;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.32em;
+  font-family: "rubik-glitch", sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #6b1d2f;
 }
 
-/* Header controls: background picker + shuffle */
+/* Header controls: a maroon bar with colour swatches, shuffle icon and full screen */
 .controls {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
+  padding: 10px 16px;
+  background: #6b1d2f;
+}
+
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.swatch {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.swatch-black { background: #0c0c0c; }
+.swatch-silver { background: #c4c6c9; }
+.swatch-white { background: #f5f2ec; }
+
+.swatch:hover,
+.swatch:focus-visible { outline: 2px solid #e8d6dc; outline-offset: 3px; }
+
+.swatch[aria-pressed="true"] { outline: 2px solid #f5ecef; outline-offset: 3px; }
+
+.icon-btn {
+  padding: 6px;
+  background: none;
+  border: 0;
+  color: #b89aa2;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible { color: #f0e0e6; outline: none; }
+
+.controls .shuffle-btn {
+  color: #e8d6dc;
+  border-color: #b89aa2;
+  opacity: 0.85;
+  font-size: 11px;
+  padding: 4px 10px;
 }
 
 /* Background picker (header and lightbox bar) */
@@ -115,7 +167,7 @@ main {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: var(--gap);
 }
 
@@ -126,7 +178,7 @@ main {
   border: 0;
   background: var(--card);
   cursor: zoom-in;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 6px 18px rgba(0, 0, 0, 0.06);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -236,6 +288,10 @@ main {
 @media (max-width: 600px) {
   .site-header, main { padding-left: 16px; padding-right: 16px; }
   .bg-picker button, .shuffle-btn { padding: 4px 9px; font-size: 11px; }
+  .swatch { width: 20px; height: 20px; }
+  .swatches, .controls { gap: 8px; }
+  .controls { padding: 8px 12px; }
+  .icon-btn svg { width: 18px; height: 18px; }
   .light-table { grid-template-columns: repeat(2, 1fr); }
   .lightbox { grid-template-columns: 36px 1fr 36px; }
   .nav { width: 36px; font-size: 40px !important; }
