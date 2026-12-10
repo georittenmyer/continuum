@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Continuum</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Continuum</h1>
+    <div class="controls">
+      <div class="bg-picker" role="group" aria-label="Background colour">
+        <button type="button" data-bg-choice="white" aria-pressed="false">White</button>
+        <button type="button" data-bg-choice="silver" aria-pressed="false">Silver</button>
+        <button type="button" data-bg-choice="black" aria-pressed="false">Black</button>
+      </div>
+      <button type="button" class="shuffle-btn" data-shuffle>Shuffle</button>
+      <button type="button" class="shuffle-btn" data-fullscreen-toggle>Full screen</button>
+    </div>
+  </header>
+
+  <main>
+    <ul class="light-table" id="grid"></ul>
+  </main>
+
+  <!-- Lightbox: hidden until an image is opened -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <div class="lightbox-bar">
+      <span class="lightbox-count" id="count"></span>
+      <div class="lightbox-actions">
+        <div class="bg-picker" role="group" aria-label="Background colour">
+          <button type="button" data-bg-choice="white" aria-pressed="false">White</button>
+          <button type="button" data-bg-choice="silver" aria-pressed="false">Silver</button>
+          <button type="button" data-bg-choice="black" aria-pressed="false">Black</button>
+        </div>
+        <button type="button" data-shuffle aria-label="Shuffle image order">Shuffle</button>
+        <button type="button" id="fullscreen" aria-label="Toggle full screen">Full screen</button>
+        <button type="button" id="close" aria-label="Close">Close</button>
+      </div>
+    </div>
+    <button type="button" class="nav prev" id="prev" aria-label="Previous image">&#8249;</button>
+    <figure class="lightbox-stage" id="stage">
+      <img id="large" alt="" />
+      <figcaption id="caption"></figcaption>
+    </figure>
+    <button type="button" class="nav next" id="next" aria-label="Next image">&#8250;</button>
+  </div>
+
+  <script src="images.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
