@@ -407,3 +407,11 @@ main {
     justify-content: flex-end;
   }
 }
+
+/* Zoom view: no arrows, number or caption on any screen size.
+   Swipe and the arrow keys still change image. */
+.nav,
+.lightbox-count,
+.lightbox-stage figcaption {
+  display: none;
+}
