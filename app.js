@@ -14,11 +14,11 @@
   let current = 0; // position in the displayed order
   let lastFocus = null;
 
-  // Background choice: white (default), silver, or black.
+  // Background choice: white (default), gold, or black.
   // Applied as data-bg on <html>; the CSS variables cascade into the lightbox,
   // including native full screen.
   const BG_KEY = "continuum-bg";
-  const BG_CHOICES = ["white", "silver", "black"];
+  const BG_CHOICES = ["white", "gold", "black"];
   const bgButtons = document.querySelectorAll("[data-bg-choice]");
 
   function setBackground(choice) {
@@ -92,6 +92,7 @@
   function open(pos, trigger) {
     lastFocus = trigger || document.activeElement;
     show(pos);
+    lightbox.classList.remove("ui-hidden");
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
     closeBtn.focus();
@@ -148,12 +149,49 @@
     b.addEventListener("click", toggleFullscreen);
   });
 
-  // Click the dark-ish backdrop (not the image or controls) to close
+  // On phones the photo fills the screen, so a tap toggles the controls.
+  // On larger screens, clicking the backdrop closes the lightbox.
+  const isPhone = () => window.matchMedia("(max-width: 600px)").matches;
+
   lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox || e.target.classList.contains("lightbox-stage")) {
+    if (e.target === lightbox) {
       close();
+    } else if (e.target.classList.contains("lightbox-stage") || e.target === large) {
+      if (isPhone()) {
+        lightbox.classList.toggle("ui-hidden");
+      } else if (e.target.classList.contains("lightbox-stage")) {
+        close();
+      }
     }
   });
+
+  // Swipe left or right to change image (phones)
+  let touchX = null;
+  let touchY = null;
+  lightbox.addEventListener("touchstart", (e) => {
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+  lightbox.addEventListener("touchend", (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    touchX = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      show(dx < 0 ? current + 1 : current - 1);
+    }
+  }, { passive: true });
+
+  // iPhones can't full screen a web page, so hide the Full screen buttons there.
+  const fsSupported =
+    !!(document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+    !/iPhone|iPod/.test(navigator.userAgent);
+  if (!fsSupported) {
+    fsBtn.hidden = true;
+    document.querySelectorAll("[data-fullscreen-toggle]").forEach((b) => {
+      b.hidden = true;
+    });
+  }
 
   document.addEventListener("keydown", (e) => {
     if (!isOpen()) return;
@@ -174,7 +212,8 @@
     const label = document.fullscreenElement ? "Exit full screen" : "Full screen";
     fsBtn.textContent = label;
     document.querySelectorAll("[data-fullscreen-toggle]").forEach((b) => {
-      b.textContent = label;
+      b.setAttribute("aria-label", label);
+      b.title = label;
     });
   });
 })();

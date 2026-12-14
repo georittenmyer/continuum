@@ -12,13 +12,13 @@
   --gap: 14px;
 }
 
-[data-bg="silver"] {
-  --paper: #c4c6c9;
-  --ink: #1f2124;
-  --muted: #5a5e63;
-  --card: #e4e5e7;
-  --glow: #d8d9dc;
-  --lightbox-bg: rgba(196, 198, 201, 0.97);
+[data-bg="gold"] {
+  --paper: #c9a961;
+  --ink: #1f1a10;
+  --muted: #5e4d2b;
+  --card: #dcc184;
+  --glow: #d9b96f;
+  --lightbox-bg: rgba(201, 169, 97, 0.97);
 }
 
 [data-bg="black"] {
@@ -98,7 +98,7 @@ body {
 }
 
 .swatch-black { background: #0c0c0c; }
-.swatch-silver { background: #c4c6c9; }
+.swatch-gold { background: #c9a961; }
 .swatch-white { background: #f5f2ec; }
 
 .swatch:hover,
@@ -107,7 +107,7 @@ body {
 .swatch[aria-pressed="true"] { outline: 2px solid #f5ecef; outline-offset: 3px; }
 
 .icon-btn {
-  padding: 6px;
+  padding: 0;
   background: none;
   border: 0;
   color: #b89aa2;
@@ -291,8 +291,78 @@ main {
   .swatch { width: 20px; height: 20px; }
   .swatches, .controls { gap: 8px; }
   .controls { padding: 8px 12px; }
-  .icon-btn svg { width: 18px; height: 18px; }
+  .icon-btn svg { width: 20px; height: 20px; }
   .light-table { grid-template-columns: repeat(2, 1fr); }
   .lightbox { grid-template-columns: 36px 1fr 36px; }
   .nav { width: 36px; font-size: 40px !important; }
+}
+
+/* Phone: the photo fills the screen; a tap toggles the controls */
+@media (max-width: 600px) {
+  .lightbox {
+    display: block;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .lightbox-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: calc(env(safe-area-inset-top) + 10px) 14px 10px;
+    background: var(--lightbox-bg);
+    transition: opacity 0.25s ease;
+  }
+
+  .lightbox-stage {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .lightbox-stage img {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    object-fit: contain;
+    box-shadow: none;
+  }
+
+  .lightbox-stage figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(env(safe-area-inset-bottom) + 12px);
+    margin: 0;
+    text-align: center;
+    transition: opacity 0.25s ease;
+  }
+
+  .nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 56px;
+    height: 80px;
+    background: transparent;
+    color: inherit;
+    transition: opacity 0.25s ease;
+  }
+
+  .prev { left: 0; }
+  .next { right: 0; }
+
+  .lightbox.ui-hidden .lightbox-bar,
+  .lightbox.ui-hidden .nav,
+  .lightbox.ui-hidden figcaption {
+    opacity: 0;
+    pointer-events: none;
+  }
 }

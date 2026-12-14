@@ -31,7 +31,7 @@ images in a random order on every load (see **Shuffle** below).
 
 ## Controls
 
-- **White / Silver / Black** buttons: change the background. The choice is saved in the browser.
+- **White / Gold / Black** buttons: change the background. The choice is saved in the browser.
 - **Shuffle**: reorder the images. Works on the light table and in the lightbox.
 - **Full screen**: make the page (or the open image) full screen. The `F` key also toggles full screen in the lightbox.
 - Click a thumbnail to open it large.
