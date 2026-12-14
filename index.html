@@ -44,15 +44,34 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
     <div class="lightbox-bar">
       <span class="lightbox-count" id="count"></span>
-      <div class="lightbox-actions">
-        <div class="bg-picker" role="group" aria-label="Background colour">
-          <button type="button" data-bg-choice="white" aria-pressed="false">White</button>
-          <button type="button" data-bg-choice="gold" aria-pressed="false">Gold</button>
-          <button type="button" data-bg-choice="black" aria-pressed="false">Black</button>
+      <div class="controls lightbox-actions">
+        <div class="swatches" role="group" aria-label="Background colour">
+          <button type="button" class="swatch swatch-black" data-bg-choice="black" aria-label="Black background" aria-pressed="false"></button>
+          <button type="button" class="swatch swatch-gold" data-bg-choice="gold" aria-label="Gold background" aria-pressed="false"></button>
+          <button type="button" class="swatch swatch-white" data-bg-choice="white" aria-label="White background" aria-pressed="false"></button>
         </div>
-        <button type="button" data-shuffle aria-label="Shuffle image order">Shuffle</button>
-        <button type="button" id="fullscreen" aria-label="Toggle full screen">Full screen</button>
-        <button type="button" id="close" aria-label="Close">Close</button>
+        <button type="button" class="icon-btn" data-shuffle aria-label="Shuffle image order" title="Shuffle">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h3c4.5 0 5.5 10 10 10h3" />
+            <path d="M4 17h3c4.5 0 5.5-10 10-10h3" />
+            <path d="M17 4l3 3-3 3" />
+            <path d="M17 14l3 3-3 3" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="fullscreen" data-fullscreen-toggle aria-label="Full screen" title="Full screen">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9V4h5" />
+            <path d="M20 9V4h-5" />
+            <path d="M4 15v5h5" />
+            <path d="M20 15v5h-5" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="close" aria-label="Close" title="Close">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12" />
+            <path d="M18 6L6 18" />
+          </svg>
+        </button>
       </div>
     </div>
     <button type="button" class="nav prev" id="prev" aria-label="Previous image">&#8249;</button>

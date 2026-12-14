@@ -366,3 +366,40 @@ main {
     pointer-events: none;
   }
 }
+
+/* Lightbox controls match the header (swatches, icons) */
+.lightbox .swatch {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  opacity: 1;
+}
+
+.lightbox .icon-btn {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+  color: #b89aa2;
+  opacity: 1;
+}
+
+.lightbox .icon-btn:hover,
+.lightbox .icon-btn:focus-visible {
+  color: #f0e0e6;
+  opacity: 1;
+  outline: none;
+}
+
+/* Phone: no arrows, number or caption */
+@media (max-width: 600px) {
+  .lightbox .nav,
+  .lightbox-count,
+  .lightbox-stage figcaption {
+    display: none;
+  }
+
+  .lightbox-bar {
+    justify-content: flex-end;
+  }
+}

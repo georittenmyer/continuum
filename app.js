@@ -210,7 +210,8 @@
   // Keep every full screen button label in sync
   document.addEventListener("fullscreenchange", () => {
     const label = document.fullscreenElement ? "Exit full screen" : "Full screen";
-    fsBtn.textContent = label;
+    fsBtn.setAttribute("aria-label", label);
+    fsBtn.title = label;
     document.querySelectorAll("[data-fullscreen-toggle]").forEach((b) => {
       b.setAttribute("aria-label", label);
       b.title = label;
