@@ -415,3 +415,13 @@ main {
 .lightbox-stage figcaption {
   display: none;
 }
+
+/* With the arrows and number hidden, the photo uses the full width and the bar sits on the right */
+.lightbox-stage {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.lightbox-bar {
+  justify-content: flex-end;
+}
