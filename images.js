@@ -3,6 +3,7 @@
 // Plain script (not JSON) so the page also works when opened straight from disk.
 window.CONTINUUM_IMAGES = [
   { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/4thogJuly-2009.avif", title: "4th of July 2009", alt: "4th of July 2009" },
+  { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/Airboat-2005.avif", title: "Airboat 2005", alt: "Airboat 2005" },
   { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/Austin-2013.avif", title: "Austin 2013", alt: "Austin 2013" },
   { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/Brooklyn1-2009.avif", title: "Brooklyn 1 2009", alt: "Brooklyn 1 2009" },
   { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/Caitlin-2014.avif", title: "Caitlin 2014", alt: "Caitlin 2014" },
@@ -26,6 +27,7 @@ window.CONTINUUM_IMAGES = [
   { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/Jake1-2016.avif", title: "Jake 1 2016", alt: "Jake 1 2016" },
   { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/KatBell0-2020.avif", title: "Kat Bell 0 2020", alt: "Kat Bell 0 2020" },
   { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/KayBell5-2020.avif", title: "Kay Bell 5 2020", alt: "Kay Bell 5 2020" },
+  { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/MBA1-2005.avif", title: "MBA 1 2005", alt: "MBA 1 2005" },
   { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/Margretville-2024.avif", title: "Margretville 2024", alt: "Margretville 2024" },
   { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/Marymoore1-2016.avif", title: "Marymoore 1 2016", alt: "Marymoore 1 2016" },
   { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/Pina1-2017.avif", title: "Pina 1 2017", alt: "Pina 1 2017" },
@@ -36,8 +38,10 @@ window.CONTINUUM_IMAGES = [
   { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/SixPack2-2014.avif", title: "Six Pack 2 2014", alt: "Six Pack 2 2014" },
   { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/Skagit1-2013.avif", title: "Skagit 1 2013", alt: "Skagit 1 2013" },
   { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/SteveWedding-2013.avif", title: "Steve Wedding 2013", alt: "Steve Wedding 2013" },
+  { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/Tampa-2007.avif", title: "Tampa 2007", alt: "Tampa 2007" },
   { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/Tahoe3-2020.avif", title: "Tahoe 3 2020", alt: "Tahoe 3 2020" },
   { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/VampireWeekend-2014.avif", title: "Vampire Weekend 2014", alt: "Vampire Weekend 2014" },
   { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/Vancouver-2024.avif", title: "Vancouver 2024", alt: "Vancouver 2024" },
+  { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/Whistler3-2019.avif", title: "Whistler 3 2019", alt: "Whistler 3 2019" },
   { src: "https://pub-a5de7b5462ed4fbb9a6a7611a5abeece.r2.dev/Continuum/WhistlerKids-2025.avif", title: "Whistler Kids 2025", alt: "Whistler Kids 2025" },
 ];
