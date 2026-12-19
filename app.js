@@ -68,7 +68,7 @@
       btn.setAttribute("aria-label", `Open ${item.title || "image " + (pos + 1)}`);
 
       const img = document.createElement("img");
-      img.src = item.src;
+      img.src = item.thumb || item.src;
       img.alt = item.alt || item.title || "";
       img.loading = "lazy";
       img.decoding = "async";
